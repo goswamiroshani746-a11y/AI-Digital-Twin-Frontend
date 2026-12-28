@@ -1,0 +1,1 @@
+Expected future CSV columns: study_hours,attendance,previous_marks,assignment_completion,sleep_hours,outcome. Supply a labelled real or explicitly synthetic dataset before training. This frontend package does not include a trained model or dataset.

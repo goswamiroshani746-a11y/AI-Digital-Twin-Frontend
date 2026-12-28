@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Digital Twin | Prediction</title>
+  <link rel="stylesheet" href="prediction.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">DT</span><span>AI Digital Twin</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" href="prediction.html">Prediction</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">HUMAN DECISION INTELLIGENCE</p>
+      <h1>Predict a possible <span>outcome</span></h1>
+      <p>Enter a scenario and its factors to explore a sample prediction. This frontend demo does not yet use a trained machine-learning model.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">STEP 01</p><h2>Scenario details</h2></div>
+          <span class="pill">Input</span>
+        </div>
+        <form id="predictionForm">
+          <label for="scenario">Decision or scenario</label>
+          <input id="scenario" name="scenario" required maxlength="160" placeholder="e.g., Will the student complete the task?">
+
+          <div class="two-col">
+            <div>
+              <label for="confidence">Current confidence</label>
+              <select id="confidence" name="confidence" required>
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div>
+              <label for="time">Time available</label>
+              <select id="time" name="time" required>
+                <option value="limited">Limited</option>
+                <option value="enough" selected>Enough</option>
+                <option value="plenty">Plenty</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="preparation">Preparation level</label>
+          <input id="preparation" name="preparation" type="range" min="0" max="100" value="65">
+          <div class="range-labels"><span>Not prepared</span><strong id="prepValue">65%</strong><span>Well prepared</span></div>
+
+          <label for="stress">Stress level</label>
+          <select id="stress" name="stress" required>
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+
+          <label for="notes">Additional context <span class="optional">(optional)</span></label>
+          <textarea id="notes" name="notes" rows="3" maxlength="500" placeholder="Add any useful context..."></textarea>
+
+          <button class="primary-button" type="submit">Generate sample prediction <span aria-hidden="true">→</span></button>
+          <p class="form-note">Demo only: results are rule-based examples, not validated predictions.</p>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-live="polite">
+        <div class="panel-heading">
+          <div><p class="eyebrow">STEP 02</p><h2>Prediction result</h2></div>
+          <span class="pill pill-muted" id="statusPill">Waiting for input</span>
+        </div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✦</div>
+          <h3>Your result will appear here</h3>
+          <p>Complete the scenario form and generate a sample prediction to see a summary and the factors behind it.</p>
+        </div>
+        <div id="resultContent" hidden>
+          <p class="result-label">Estimated readiness score</p>
+          <div class="score-line"><strong id="score">—</strong><span>/ 100</span></div>
+          <div class="progress-track"><div id="scoreBar" class="progress-fill"></div></div>
+          <h3 id="resultTitle">—</h3>
+          <p id="resultSummary" class="result-summary"></p>
+          <h4>Factors considered</h4>
+          <ul id="factorList" class="factor-list"></ul>
+          <div class="notice"><strong>Important:</strong> This is a sample frontend calculation. It does not predict real human decisions and should not be used for important decisions.</div>
+          <button id="resetButton" class="secondary-button" type="button">Try another scenario</button>
+        </div>
+      </section>
+    </div>
+    <footer>AI-Based Digital Twin System for Predicting Human Decisions and Outcomes · Frontend prototype</footer>
+  </main>
+  <script src="prediction.js"></script>
+</body>
+</html>
